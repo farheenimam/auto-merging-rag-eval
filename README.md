@@ -19,7 +19,7 @@ I wanted to type a normal question and get a quick answer that comes from the do
 
 ## Demo
 
-![Demo](demo.gif)
+![Demo](Demo.gif)
 
 ## Workflow
 

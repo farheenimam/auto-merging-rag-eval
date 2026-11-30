@@ -23,7 +23,7 @@ I wanted to type a normal question and get a quick answer that comes from the do
 
 ## Workflow
 
-![Workflow](workflow.png)
+![Workflow](workflow.svg)
 
 ## Techniques used
 
@@ -47,7 +47,7 @@ Pipeline: ingestion (load, chunk, embed, index) -> retrieval (similarity search,
 
 I ran the same questions on the same document with the same models, and changed only one thing: the chunk hierarchy (2 layers vs 3 layers).
 
-- **Questions:** N questions about the Verixa SRS (TODO: put your number here)
+- **Questions:** 2 questions about the Verixa SRS (which AI agent tool is used, and which frontend tool is used)
 - **Scoring:** the RAG triad, scored by an LLM judge. Each score goes from 0 to 10 and is rescaled to 0-1.
 - **Judge:** `gpt-oss-20b`, a different model from the generator (`gpt-oss-120b`), so a model is not grading its own output.
 - **Speed:** response time per query, from question to final answer.
@@ -64,10 +64,10 @@ Averages over all questions (from `summary.csv`). Per-question scores are in `re
 
 | Layers | Chunk sizes | Context relevance | Groundedness | Answer relevance | Avg seconds per query |
 |---|---|---|---|---|---|
-| 2 layers | 2048, 512 | TODO | TODO | TODO | TODO |
-| 3 layers | 2048, 512, 128 | TODO | TODO | TODO | TODO |
+| 2 layers | 2048, 512 | 0.52 | 1.00 | 0.60 | 16.40 |
+| 3 layers | 2048, 512, 128 | 0.34 | 1.00 | 0.60 | 6.52 |
 
-**Finding:** TODO (one or two lines, for example which one scored higher on context relevance and whether the extra layer slowed responses down).
+**Finding:** the 2-layer setup retrieved more relevant context (0.52 vs 0.34). Groundedness (1.00) and answer relevance (0.60) were the same for both, and both gave the same correct answers. The 3-layer setup was faster in this run (6.52s vs 16.40s), but the 2-layer time likely includes model warm-up on the first query. This is a small test with only 2 questions, so treat it as a first result, not a conclusion.
 
 Eval results tab in the Streamlit app:
 

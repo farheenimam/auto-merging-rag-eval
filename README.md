@@ -23,7 +23,7 @@ I wanted to type a normal question and get a quick answer that comes from the do
 
 ## Workflow
 
-![Workflow](workflow.svg)
+![Workflow](workflow.png)
 
 ## Techniques used
 
